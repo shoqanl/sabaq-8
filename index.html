@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python: Локалды және Глобалды айнымалылар | 8-сынып</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-content">
+        <div class="logo">
+          <span class="logo-icon">🐍</span>
+          <span class="logo-text">Python 8-сынып</span>
+        </div>
+        <nav class="nav" id="nav">
+          <a href="#theory">📚 Теория</a>
+          <a href="#examples">💡 Мысалдар</a>
+          <a href="#tasks">✏️ Тапсырмалар</a>
+          <a href="#results">🏆 Нәтиже</a>
+        </nav>
+        <div class="teacher-badge">
+          <span class="teacher-avatar">👨‍🏫</span>
+          <span class="teacher-name">Раухат Ағай</span>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-shapes">
+        <div class="shape shape-1">def</div>
+        <div class="shape shape-2">global</div>
+        <div class="shape shape-3">local</div>
+        <div class="shape shape-4">scope</div>
+        <div class="shape shape-5">return</div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-badge">8-СЫНЫП • ИНФОРМАТИКА</div>
+        <h1 class="hero-title">
+          <span class="title-line">Айнымалылар ауқымы:</span>
+          <span class="title-line highlight">Локалды vs Глобалды</span>
+        </h1>
+        <p class="hero-subtitle">
+          Функция ішіндегі және сыртындағы айнымалылардың айырмашылығы неде?
+          <code>global</code> сөзі не үшін керек? 🌍🏠
+        </p>
+        <div class="hero-buttons">
+          <a href="#theory" class="btn btn-primary">
+            <span>Бастайық!</span>
+            <span class="btn-icon">→</span>
+          </a>
+          <a href="#tasks" class="btn btn-secondary">Тапсырмаларға өту</a>
+        </div>
+      </div>
+      <div class="hero-mascot">
+        <div class="mascot-body">
+          <div class="mascot-eyes">
+            <div class="eye"></div>
+            <div class="eye"></div>
+          </div>
+          <div class="mascot-smile"></div>
+        </div>
+        <div class="mascot-speech">Мен GLOBAL-мын! Бәріне көрінемін! 🌍</div>
+      </div>
+    </section>
+
+    <section id="theory" class="theory">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">📚 ТЕОРИЯ</span>
+          <h2 class="section-title">Көріну аймағы (Scope) деген не?</h2>
+          <p class="section-subtitle">
+            Айнымалының бағдарламаның қай жерінде қолжетімді екенін білу
+            маңызды.
+          </p>
+        </div>
+
+        <div class="intro-card">
+          <div class="intro-icon">🤔</div>
+          <div class="intro-content">
+            <h3>Қарапайым мысал:</h3>
+            <p>
+              <strong>Локалды (Local):</strong> Бұл – сіздің үйіңіздегі тіс
+              щеткаңыз. Оны тек сіз (функция ішінде) қолдана аласыз. <br />
+              <strong>Глобалды (Global):</strong> Бұл – көшедегі бағдаршам. Оны
+              барлық адамдар (барлық функциялар) көре және қолдана алады.
+            </p>
+          </div>
+        </div>
+
+        <div class="types-grid">
+          <div class="type-card" data-type="local">
+            <div class="type-header int">
+              <div class="type-icon">🏠</div>
+              <h3 class="type-name">Локалды</h3>
+              <span class="type-badge">Ішкі</span>
+            </div>
+            <div class="type-body">
+              <p class="type-description">
+                Функцияның <strong>ішінде</strong> жарияланған айнымалы. Ол тек
+                сол функция жұмыс істеп тұрғанда ғана "тірі" болады.
+              </p>
+              <div class="code-block">
+                <pre><code>def my_func():
+    x = 10  # Локалды
+    print(x)
+
+# print(x) -> ҚАТЕ!</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="type-card" data-type="global">
+            <div class="type-header bool">
+              <div class="type-icon">🌍</div>
+              <h3 class="type-name">Глобалды</h3>
+              <span class="type-badge">Ауқымды</span>
+            </div>
+            <div class="type-body">
+              <p class="type-description">
+                Негізгі бағдарламада (функция <strong>сыртында</strong>)
+                жарияланған айнымалы. Оны кез келген жерден оқуға болады.
+              </p>
+              <div class="code-block">
+                <pre><code>y = 100 # Глобалды
+
+def my_func():
+    print(y) # 100 шығады</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="function-card">
+          <div class="function-header">
+            <span class="function-icon">🔑</span>
+            <h3>Global кілттік сөзі</h3>
+          </div>
+          <div class="function-body">
+            <p>
+              Егер функция ішінде глобалды айнымалыны
+              <strong>өзгерткіңіз келсе</strong>, <code>global</code> сөзін
+              қолдану керек:
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-filename">python</span>
+              </div>
+              <pre><code>san = 5
+
+def ozgert():
+    global san  <span class="comment"># Сырттағы 'san'-ды аламыз</span>
+    san = 10    <span class="comment"># Оны өзгертеміз</span>
+
+ozgert()
+print(san) <span class="comment"># Нәтиже: 10</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples" class="examples">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">💡 МЫСАЛДАР</span>
+          <h2 class="section-title">Қалай жұмыс істейді?</h2>
+          <p class="section-subtitle">Кодтарды салыстырып көріңіз</p>
+        </div>
+
+        <div class="interactive-demo">
+          <div class="demo-tabs">
+            <button class="demo-tab active" data-tab="local">🏠 Локалды</button>
+            <button class="demo-tab" data-tab="shadow">🌗 Көлеңкелеу</button>
+            <button class="demo-tab" data-tab="global">🌍 Global сөзі</button>
+          </div>
+
+          <div class="demo-content">
+            <div class="demo-panel active" id="panel-local">
+              <div class="demo-code">
+                <h4>💻 Код:</h4>
+                <pre><code>def salem():
+    text = "Сәлем!" <span class="comment"># Локалды</span>
+    print(text)
+
+salem()
+<span class="comment"># Келесі қатар қате береді:</span>
+<span class="comment"># print(text)</span> </code></pre>
+              </div>
+              <div class="demo-output">
+                <h4>📤 Нәтиже:</h4>
+                <div class="output-box">
+                  <p>Сәлем!</p>
+                  <p style="color: #ef4444; font-size: 0.9em">
+                    Error: name 'text' is not defined
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-panel" id="panel-shadow">
+              <div class="demo-code">
+                <h4>💻 Код:</h4>
+                <pre><code>x = 50 <span class="comment"># Глобалды</span>
+
+def test():
+    x = 10 <span class="comment"># Бұл ЖАҢА локалды x</span>
+    print("Ішінде:", x)
+
+test()
+print("Сыртында:", x)</code></pre>
+              </div>
+              <div class="demo-output">
+                <h4>📤 Нәтиже:</h4>
+                <div class="output-box">
+                  <p>Ішінде: 10</p>
+                  <p>Сыртында: 50</p>
+                  <p style="color: #888; font-size: 0.8em">
+                    (Сырттағы x өзгерген жоқ)
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-panel" id="panel-global">
+              <div class="demo-code">
+                <h4>💻 Код:</h4>
+                <pre><code>ups = 0
+
+def like_basy():
+    <span class="keyword">global</span> ups
+    ups = ups + 1
+    print("Лайк басылды!")
+
+like_basy()
+print("Барлығы:", ups)</code></pre>
+              </div>
+              <div class="demo-output">
+                <h4>📤 Нәтиже:</h4>
+                <div class="output-box">
+                  <p>Лайк басылды!</p>
+                  <p>Барлығы: 1</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tasks" class="tasks">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">✏️ ТАПСЫРМАЛАР</span>
+          <h2 class="section-title">Білімді тексеру</h2>
+          <p class="section-subtitle">Барлығы 5 тапсырма • Жалпы 10 балл</p>
+        </div>
+
+        <div class="score-panel">
+          <div class="score-display">
+            <span class="score-label">Сіздің баллыңыз:</span>
+            <span class="score-value" id="totalScore">0</span>
+            <span class="score-max">/ 10</span>
+          </div>
+          <button class="btn btn-reset" id="resetBtn">🔄 Қайта бастау</button>
+        </div>
+
+        <div class="tasks-container">
+          <div class="task-card" id="task1">
+            <div class="task-header">
+              <div class="task-number">1</div>
+              <div class="task-info">
+                <h3>Код нәтижесін табыңыз</h3>
+                <span class="task-points">2 балл</span>
+              </div>
+              <div class="task-status" id="status1"></div>
+            </div>
+            <div class="task-body">
+              <p class="task-question">
+                Экранға қандай сандар және қандай ретпен шығады?
+              </p>
+              <div class="code-question">
+                <pre><code>a = 100
+def func():
+    a = 20
+    print(a)
+
+func()
+print(a)</code></pre>
+              </div>
+              <div class="task-answers" id="answers1">
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="task1" value="1" />
+                    <span>20, сосын 20</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="task1" value="2" />
+                    <span>20, сосын 100</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="task1" value="3" />
+                    <span>100, сосын 20</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="task1" value="4" />
+                    <span>Қате (Error)</span>
+                  </label>
+                </div>
+              </div>
+              <button class="btn btn-check" onclick="checkTask1()">
+                Тексеру
+              </button>
+              <div class="task-feedback" id="feedback1"></div>
+            </div>
+            <div class="descriptor">
+              <h4>📋 Дескриптор:</h4>
+              <ul>
+                <li>Локалды және глобалды айнымалыны ажыратты - 2 балл</li>
+                <li>Қате жауап - 0 балл</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="task-card" id="task2">
+            <div class="task-header">
+              <div class="task-number">2</div>
+              <div class="task-info">
+                <h3>Кодты толықтыру</h3>
+                <span class="task-points">2 балл</span>
+              </div>
+              <div class="task-status" id="status2"></div>
+            </div>
+            <div class="task-body">
+              <p class="task-question">
+                Функция ішінде сыртқы <code>upai</code> айнымалысын өзгерту үшін
+                көп нүктенің орнына не жазамыз?
+              </p>
+              <div class="code-question">
+                <pre><code>upai = 0
+
+def utys():
+    _______ upai
+    upai = upai + 1</code></pre>
+              </div>
+              <div class="answer-input">
+                <label>Жауап:</label>
+                <input
+                  type="text"
+                  id="answer2"
+                  placeholder="Команданы жазыңыз..."
+                  autocomplete="off"
+                />
+              </div>
+              <button class="btn btn-check" onclick="checkTask2()">
+                Тексеру
+              </button>
+              <div class="task-feedback" id="feedback2"></div>
+            </div>
+            <div class="descriptor">
+              <h4>📋 Дескриптор:</h4>
+              <ul>
+                <li>"global" кілттік сөзін дұрыс жазды - 2 балл</li>
+                <li>Қате жауап - 0 балл</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="task-card" id="task3">
+            <div class="task-header">
+              <div class="task-number">3</div>
+              <div class="task-info">
+                <h3>Шындық па, өтірік пе?</h3>
+                <span class="task-points">2 балл</span>
+              </div>
+              <div class="task-status" id="status3"></div>
+            </div>
+            <div class="task-body">
+              <p class="task-question">Тұжырымдарды бағалаңыз:</p>
+              <div class="true-false-questions">
+                <div class="tf-item">
+                  <span class="tf-statement"
+                    >1. Локалды айнымалы функция аяқталған соң өшеді.</span
+                  >
+                  <div class="tf-buttons" data-correct="true" data-question="1">
+                    <button class="tf-btn" data-value="true">True</button>
+                    <button class="tf-btn" data-value="false">False</button>
+                  </div>
+                </div>
+                <div class="tf-item">
+                  <span class="tf-statement"
+                    >2. Глобалды айнымалыны функция ішінде оқуға болмайды.</span
+                  >
+                  <div
+                    class="tf-buttons"
+                    data-correct="false"
+                    data-question="2"
+                  >
+                    <button class="tf-btn" data-value="true">True</button>
+                    <button class="tf-btn" data-value="false">False</button>
+                  </div>
+                </div>
+                <div class="tf-item">
+                  <span class="tf-statement"
+                    >3. Функция ішінде сырттағымен аттас айнымалы жасауға
+                    болады.</span
+                  >
+                  <div class="tf-buttons" data-correct="true" data-question="3">
+                    <button class="tf-btn" data-value="true">True</button>
+                    <button class="tf-btn" data-value="false">False</button>
+                  </div>
+                </div>
+                <div class="tf-item">
+                  <span class="tf-statement"
+                    >4. `global` сөзі айнымалыны локалды етеді.</span
+                  >
+                  <div
+                    class="tf-buttons"
+                    data-correct="false"
+                    data-question="4"
+                  >
+                    <button class="tf-btn" data-value="true">True</button>
+                    <button class="tf-btn" data-value="false">False</button>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-check" onclick="checkTask3()">
+                Тексеру
+              </button>
+              <div class="task-feedback" id="feedback3"></div>
+            </div>
+            <div class="descriptor">
+              <h4>📋 Дескриптор:</h4>
+              <ul>
+                <li>Барлығы дұрыс - 2 балл</li>
+                <li>Жартылай дұрыс - 1-1.5 балл</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="task-card" id="task4">
+            <div class="task-header">
+              <div class="task-number">4</div>
+              <div class="task-info">
+                <h3>Логикалық сұрақ</h3>
+                <span class="task-points">2 балл</span>
+              </div>
+              <div class="task-status" id="status4"></div>
+            </div>
+            <div class="task-body">
+              <p class="task-question">
+                Мына кодта неге қате шығады? (Себебін 1 сөзбен немесе қысқаша
+                жазыңыз).
+              </p>
+              <div class="code-question">
+                <pre><code>def esepte():
+    san = 50
+    return san
+
+esepte()
+print(san) # Error!</code></pre>
+              </div>
+              <div class="code-editor">
+                <textarea
+                  id="code4"
+                  rows="3"
+                  placeholder="Себебі 'san' айнымалысы - ..."
+                ></textarea>
+              </div>
+              <button class="btn btn-check" onclick="checkTask4()">
+                Тексеру
+              </button>
+              <div class="task-feedback" id="feedback4"></div>
+            </div>
+            <div class="descriptor">
+              <h4>📋 Дескриптор:</h4>
+              <ul>
+                <li>
+                  "Локалды" немесе "көрінбейді" мағынасында жауап берді - 2 балл
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="task-card" id="task5">
+            <div class="task-header">
+              <div class="task-number">5</div>
+              <div class="task-info">
+                <h3>Шығармашылық тапсырма</h3>
+                <span class="task-points">2 балл</span>
+              </div>
+              <div class="task-status" id="status5"></div>
+            </div>
+            <div class="task-body">
+              <p class="task-question">
+                Сыртта <code>money = 1000</code> айнымалысы бар. Функция
+                жазыңыз:<br />
+                1. Ол <code>global</code> арқылы money-ді қолдансын.<br />
+                2. Одан 200 теңге азайтсын.<br />
+                3. Жаңа соманы print арқылы шығарсын.
+              </p>
+              <div class="code-editor">
+                <textarea
+                  id="code5"
+                  rows="6"
+                  placeholder="money = 1000
+def satyp_alu():
+    # Кодты осында жазыңыз
+    pass"
+                ></textarea>
+              </div>
+              <button class="btn btn-check" onclick="checkTask5()">
+                Тексеру
+              </button>
+              <div class="task-feedback" id="feedback5"></div>
+            </div>
+            <div class="descriptor">
+              <h4>📋 Дескриптор:</h4>
+              <ul>
+                <li>global, -= (немесе азайту), print қолданылды - 2 балл</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="results">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">🏆 НӘТИЖЕ</span>
+          <h2 class="section-title">Сіздің жетістігіңіз</h2>
+        </div>
+
+        <div class="results-panel">
+          <div class="result-circle">
+            <svg class="progress-ring" width="200" height="200">
+              <circle
+                class="progress-ring-circle-bg"
+                cx="100"
+                cy="100"
+                r="85"
+              />
+              <circle
+                class="progress-ring-circle"
+                id="progressCircle"
+                cx="100"
+                cy="100"
+                r="85"
+              />
+            </svg>
+            <div class="result-score">
+              <span class="result-number" id="finalScore">0</span>
+              <span class="result-text">/ 10 балл</span>
+            </div>
+          </div>
+          <div class="result-message" id="resultMessage">
+            Тапсырмаларды орындаңыз!
+          </div>
+          <div class="result-breakdown" id="resultBreakdown">
+            <div class="breakdown-item">
+              <span>Тапсырма 1:</span><span id="score1">-</span>
+            </div>
+            <div class="breakdown-item">
+              <span>Тапсырма 2:</span><span id="score2">-</span>
+            </div>
+            <div class="breakdown-item">
+              <span>Тапсырма 3:</span><span id="score3">-</span>
+            </div>
+            <div class="breakdown-item">
+              <span>Тапсырма 4:</span><span id="score4">-</span>
+            </div>
+            <div class="breakdown-item">
+              <span>Тапсырма 5:</span><span id="score5">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span class="footer-logo">🐍 Python Сабағы</span>
+            <p class="footer-tagline">8-сынып • Информатика</p>
+          </div>
+          <div class="footer-teacher">
+            <p>Мұғалім: <strong>Раухат Ағай</strong></p>
+            <p class="footer-note">Функция және Айнымалылар</p>
+          </div>
+          <div class="footer-meta">
+            <p>© 2024 • Барлық құқықтар қорғалған</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
